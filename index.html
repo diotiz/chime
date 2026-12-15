@@ -156,44 +156,7 @@ window.MUSEUM_RESOURCES = [{"id":"res-1","museumName":"上海博物馆","provinc
     padding: 0 20px;
   }
 
-  /* 1. 顶部浅米黄工具条 */
-  .utility-bar {
-    background: var(--parchment);
-    border-bottom: 1px solid rgba(140, 31, 26, 0.12);
-    min-height: 42px;
-    display: flex;
-    align-items: center;
-  }
-  .utility-inner {
-    width: 100%;
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 6px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    font-size: 12.5px;
-    color: var(--ink-2);
-  }
-  .utility-links {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-  }
-  .utility-link {
-    border: none;
-    background: none;
-    padding: 0;
-    color: var(--ink-2);
-    font-size: 12.5px;
-    font-family: var(--sans);
-    cursor: pointer;
-  }
-  .utility-link:hover { color: var(--crimson); }
-
-  /* 2. 中轴礼制朱红检索主横幅 */
+  /* 1. 中轴礼制朱红检索主横幅 */
   .hero-band {
     position: relative;
     background: linear-gradient(180deg, var(--crimson-dark) 0%, var(--crimson) 52%, var(--crimson-bright) 100%);
@@ -221,30 +184,40 @@ window.MUSEUM_RESOURCES = [{"id":"res-1","museumName":"上海博物馆","provinc
     background: linear-gradient(180deg, #9d231d 0%, #7d1a15 100%);
     border: 1px solid rgba(217, 178, 106, 0.45);
     border-top: none;
-    padding: 16px 44px 15px;
+    padding: 16px 40px 15px;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 16px;
+    text-align: center;
+    gap: 6px;
     box-shadow: 0 10px 28px rgba(64, 10, 8, 0.28);
     border-radius: 0 0 8px 8px;
     cursor: pointer;
   }
-  .plaque-seal { width: 44px; height: 44px; flex-shrink: 0; }
+  .plaque-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .plaque-seal { width: 38px; height: 38px; flex-shrink: 0; }
   .plaque-title {
     margin: 0;
     font-family: var(--serif);
     font-size: 27px;
     font-weight: 700;
     letter-spacing: 0.18em;
+    padding-left: 0.18em;
     color: #fff;
     line-height: 1.15;
   }
   .plaque-en {
     font-size: 11px;
     letter-spacing: 0.14em;
-    color: rgba(255, 240, 220, 0.82);
-    margin-top: 3px;
+    padding-left: 0.14em;
+    color: rgba(255, 240, 220, 0.84);
     text-transform: uppercase;
+    text-align: center;
   }
 
   /* 主分类导航 */
@@ -866,34 +839,22 @@ window.MUSEUM_RESOURCES = [{"id":"res-1","museumName":"上海博物馆","provinc
 </head>
 <body>
 
-  <!-- 1. 顶部浅米黄工具条 -->
-  <div class="utility-bar">
-    <div class="utility-inner">
-      <span id="todayDate">公益数字文博公共服务平台</span>
-      <div class="utility-links">
-        <button type="button" class="utility-link" id="uHome">返回全国版图</button>
-        <button type="button" class="utility-link" id="uCloud">只看免费云展</button>
-        <button type="button" class="utility-link" id="uAtlas">直达场馆导航</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 2. 礼制朱红检索主横幅 -->
+  <!-- 1. 礼制朱红检索主横幅 -->
   <header class="hero-band">
     <div class="hero-wave"></div>
     <div class="container">
       <div class="ribbon-wrap">
         <div class="ribbon-plaque" id="brandHome" title="返回全国版图">
-          <svg class="plaque-seal" viewBox="0 0 44 44" fill="none" aria-label="不沉默的文物标志">
-            <rect x="2" y="2" width="40" height="40" rx="4" fill="#D9B26A" fill-opacity="0.16" stroke="#D9B26A" stroke-width="1.6"/>
-            <path d="M13 15.5H31M16 15.5V23.5C16 26.8 18.7 29.2 22 29.2C25.3 29.2 28 26.8 28 23.5V15.5" stroke="#F8E7C2" stroke-width="1.8" stroke-linecap="square"/>
-            <path d="M15.5 11.5V15.5M28.5 11.5V15.5M18.2 29V33M25.8 29V33" stroke="#F8E7C2" stroke-width="1.8" stroke-linecap="square"/>
-            <circle cx="22" cy="22" r="2" fill="#F8E7C2"/>
-          </svg>
-          <div>
+          <div class="plaque-main">
+            <svg class="plaque-seal" viewBox="0 0 44 44" fill="none" aria-label="不沉默的文物标志">
+              <rect x="2" y="2" width="40" height="40" rx="4" fill="#D9B26A" fill-opacity="0.16" stroke="#D9B26A" stroke-width="1.6"/>
+              <path d="M13 15.5H31M16 15.5V23.5C16 26.8 18.7 29.2 22 29.2C25.3 29.2 28 26.8 28 23.5V15.5" stroke="#F8E7C2" stroke-width="1.8" stroke-linecap="square"/>
+              <path d="M15.5 11.5V15.5M28.5 11.5V15.5M18.2 29V33M25.8 29V33" stroke="#F8E7C2" stroke-width="1.8" stroke-linecap="square"/>
+              <circle cx="22" cy="22" r="2" fill="#F8E7C2"/>
+            </svg>
             <h1 class="plaque-title">不沉默的文物</h1>
-            <div class="plaque-en">China Digital Museums &amp; Free Cloud Exhibitions</div>
           </div>
+          <div class="plaque-en">China Digital Museums &amp; Free Cloud Exhibitions</div>
         </div>
       </div>
 
@@ -1073,13 +1034,31 @@ Object.keys(window.GEO_MAPS || {}).forEach(key => {
   }
 });
 
-// 顶部日期动态显示
-(function setToday() {
-  const d = new Date();
-  const weeks = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
-  const str = `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 ${weeks[d.getDay()]}`;
-  document.getElementById("todayDate").textContent = `${str} · 公益数字文博公共服务平台`;
-})();
+// 清洗内部采集/运维/网络状态备注，仅保留面向公众的场馆介绍
+function cleanPublicNote(raw) {
+  if (!raw) return "";
+  let text = String(raw).trim();
+  // 1. 整条属于内部采集/运维日志的直接隐藏
+  if (/年报补救入库|人工核准新找回|救回核验通过|LIVE_HTTP|LIVE_WAF|确认官方域名|修复原\s*https?:|根路径使用脚本跳转|^域名更新[：:]/i.test(text)) {
+    return "";
+  }
+  // 2. 去掉括号内纯协议/状态注释
+  text = text.replace(/[（(][^）)]*(?:仅支持\s*HTTP|Vue前端站点|LIVE_HTTP|LIVE_WAF|核验通过)[^）)]*[）)]/gi, "");
+  // 3. 按分号拆句，再按逗号过滤技术运维子句
+  const opsClauseRe = /仅支持\s*HTTP|SSL\s*证书|自签名|网络超时|握手受限|待国内直连复核|直连复核|官网域名已更新|官网域名已由原|更新为现行官方域名|原\s*\.?[\w.-]+\s*域名|原域名|现直接采用\s*HTTPS|原\/[\w/.-]*路径\s*404|官网已迁移至|301\s*重定向|返回\s*403|返回\s*HTTP\s*4\d\d|JS人机验证|遭劫持|前端为单页应用|官网为单页应用|HTTPS\s*直连可正常访问|官网启用\s*HTTPS|官网已升级为\s*HTTPS|改用\s*HTTPS?\s*协议|官网直连畅通|跳转至.*官方网站|官方托管站点.*正常在线|数字纪念馆官网可正常直连访问|主站.*可正常访问/i;
+  const keptSents = [];
+  for (const sent of text.split(/[；;]/)) {
+    const subParts = sent.split(/[，,]/).map(s => s.trim()).filter(Boolean);
+    const cleanSubs = [];
+    for (const sub of subParts) {
+      if (opsClauseRe.test(sub)) continue;
+      cleanSubs.push(sub.replace(/^为(?=[^国省市])/, ""));
+    }
+    const merged = cleanSubs.join("，").trim();
+    if (merged) keptSents.push(merged);
+  }
+  return keptSents.join("；").replace(/^[；;，,：:\s]+|[；;，,：:\s]+$/g, "");
+}
 
 function showToast(msg) {
   const el = document.getElementById("toast");
@@ -1397,7 +1376,8 @@ function renderMuseumRow(m, allowLocate) {
   const resCnt = getMuseumResources(m.name).length;
   const gradeBadge = m.grade ? `<span class="mini-tag">${escapeHtml(m.grade)}</span>` : "";
   const cloudBadge = resCnt > 0 ? `<span class="mini-tag cloud">${resCnt} 项云展</span>` : "";
-  const noteText = m.note ? ` · ${escapeHtml(m.note)}` : "";
+  const cleanNote = cleanPublicNote(m.note);
+  const noteText = cleanNote ? ` · ${escapeHtml(cleanNote)}` : "";
   const siteUrl = m.homepage || "";
 
   let actions = [];
@@ -1584,7 +1564,7 @@ function renderCatalog() {
       `${r.province} ${r.city} ${r.museumName} ${r.name} ${r.category} ${r.subCat || ""} ${r.desc || ""} ${r.path || ""}`.toLowerCase().includes(q)
     );
     const matchedMuseums = (searchScope === "CLOUD") ? [] : sortMuseums(filterMuseumsByCat(MUSEUMS.filter(m =>
-      `${m.province} ${m.city} ${m.name} ${m.tier} ${m.grade || ""} ${m.note || ""}`.toLowerCase().includes(q)
+      `${m.province} ${m.city} ${m.name} ${m.tier} ${m.grade || ""} ${cleanPublicNote(m.note)}`.toLowerCase().includes(q)
     )));
 
     headEl.innerHTML = `
@@ -1687,17 +1667,6 @@ function runSearch(scrollToAtlas) {
 // 事件绑定
 document.getElementById("brandHome").addEventListener("click", goChinaOverview);
 document.getElementById("backChinaBtn").addEventListener("click", goChinaOverview);
-document.getElementById("uHome").addEventListener("click", goChinaOverview);
-document.getElementById("uCloud").addEventListener("click", () => {
-  activeCat = "HAS_CLOUD";
-  activeMuseumName = null;
-  syncNavActive();
-  renderCatalog();
-  document.getElementById("atlasSection").scrollIntoView({ behavior: "smooth" });
-});
-document.getElementById("uAtlas").addEventListener("click", () => {
-  document.getElementById("atlasSection").scrollIntoView({ behavior: "smooth" });
-});
 
 document.querySelectorAll(".hero-nav-btn").forEach(btn => {
   btn.addEventListener("click", () => {
